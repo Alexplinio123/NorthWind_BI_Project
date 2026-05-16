@@ -1,0 +1,938 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/13/2026 12:28:44 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="VALDIVIA"
+  DTS:CreatorName="VALDIVIA\alexp"
+  DTS:DTSID="{67CFF8C4-C1A2-4B66-9007-CF162617B348}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="8"
+  DTS:VersionGUID="{5E5B2E08-9311-4835-9A6C-1981E7D37050}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Valdivia.DW_NorthWind_Practica]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{7B25010E-A948-42E9-B9D7-9A795A4577B6}"
+      DTS:ObjectName="Valdivia.DW_NorthWind_Practica">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=Valdivia;Initial Catalog=DW_NorthWind_Practica;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{7B25010E-A948-42E9-B9D7-9A795A4577B6}Valdivia.DW_NorthWind_Practica;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Valdivia.NorthWind_practica]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{CC55C746-8C54-4686-92AF-277460444B9F}"
+      DTS:ObjectName="Valdivia.NorthWind_practica">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=Valdivia;Initial Catalog=NorthWind_practica;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{CC55C746-8C54-4686-92AF-277460444B9F}Valdivia.NorthWind_practica;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Valdivia.NorthWind_practica 1]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{633D850C-7499-488C-A9E8-73126FFD201A}"
+      DTS:ObjectName="Valdivia.NorthWind_practica 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=Valdivia;Initial Catalog=NorthWind_practica;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{633D850C-7499-488C-A9E8-73126FFD201A}Valdivia.NorthWind_practica 1;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Valdivia.NorthWind_practica 2]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{5AE911B1-313D-47EC-8579-1A60271801F8}"
+      DTS:ObjectName="Valdivia.NorthWind_practica 2">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=Valdivia;Initial Catalog=NorthWind_practica;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{5AE911B1-313D-47EC-8579-1A60271801F8}Valdivia.NorthWind_practica 2;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Clean Staging Sales"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{3129D852-97A4-493D-9211-1DDDA138C8AB}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Clean Staging Sales"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B25010E-A948-42E9-B9D7-9A795A4577B6}"
+          SQLTask:SqlStatementSource="DELETE FROM dbo.stg_FactVentas;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Get Database RowVersion Sales"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{E396EF7B-CADD-4748-B4D4-30604FB70CEA}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Get Database RowVersion Sales"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B25010E-A948-42E9-B9D7-9A795A4577B6}"
+          SQLTask:SqlStatementSource="UPDATE dbo.ETL_Control&#xA;SET DatabaseRowVersion = (&#xA;    SELECT MAX(rv)&#xA;    FROM (&#xA;        SELECT MAX([rowversion]) AS rv&#xA;        FROM NorthWind_practica.dbo.Orders&#xA;&#xA;        UNION ALL&#xA;&#xA;        SELECT MAX([rowversion]) AS rv&#xA;        FROM NorthWind_practica.dbo.OrderDetails&#xA;    ) x&#xA;)&#xA;WHERE NombreProceso = 'Load_FactVentas';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load Staging Sales"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{1F3BF160-918E-4AB5-81CA-9649E40B5283}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load Staging Sales"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load Staging Sales\Destination stg_FactVentas"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Destination stg_FactVentas"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[stg_FactVentas]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Staging Sales\Destination stg_FactVentas.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Valdivia.DW_NorthWind_Practica]"
+                  connectionManagerRefId="Package.ConnectionManagers[Valdivia.DW_NorthWind_Practica]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].Columns[FechaKey]"
+                      cachedDataType="i4"
+                      cachedName="FechaKey"
+                      externalMetadataColumnId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].ExternalColumns[FechaKey]"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[FechaKey]" />
+                    <inputColumn
+                      refId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].Columns[CustomerID]"
+                      cachedDataType="wstr"
+                      cachedLength="5"
+                      cachedName="CustomerID"
+                      externalMetadataColumnId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].ExternalColumns[CustomerID]"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[CustomerID]" />
+                    <inputColumn
+                      refId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].Columns[ProductID]"
+                      cachedDataType="i4"
+                      cachedName="ProductID"
+                      externalMetadataColumnId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].ExternalColumns[ProductID]"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[ProductID]" />
+                    <inputColumn
+                      refId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].Columns[EmployeeID]"
+                      cachedDataType="i4"
+                      cachedName="EmployeeID"
+                      externalMetadataColumnId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].ExternalColumns[EmployeeID]"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[EmployeeID]" />
+                    <inputColumn
+                      refId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].Columns[ShipperID]"
+                      cachedDataType="i4"
+                      cachedName="ShipperID"
+                      externalMetadataColumnId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].ExternalColumns[ShipperID]"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[ShipperID]" />
+                    <inputColumn
+                      refId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].Columns[OrderID]"
+                      cachedDataType="i4"
+                      cachedName="OrderID"
+                      externalMetadataColumnId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].ExternalColumns[OrderID]"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[OrderID]" />
+                    <inputColumn
+                      refId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].Columns[Cantidad]"
+                      cachedDataType="i2"
+                      cachedName="Cantidad"
+                      externalMetadataColumnId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].ExternalColumns[Cantidad]"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[Cantidad]" />
+                    <inputColumn
+                      refId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].Columns[PrecioUnitario]"
+                      cachedDataType="cy"
+                      cachedName="PrecioUnitario"
+                      externalMetadataColumnId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].ExternalColumns[PrecioUnitario]"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[PrecioUnitario]" />
+                    <inputColumn
+                      refId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].Columns[Descuento]"
+                      cachedDataType="r4"
+                      cachedName="Descuento"
+                      externalMetadataColumnId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].ExternalColumns[Descuento]"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[Descuento]" />
+                    <inputColumn
+                      refId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].Columns[Flete]"
+                      cachedDataType="cy"
+                      cachedName="Flete"
+                      externalMetadataColumnId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].ExternalColumns[Flete]"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[Flete]" />
+                    <inputColumn
+                      refId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].Columns[SourceRowVersion]"
+                      cachedDataType="bytes"
+                      cachedLength="8"
+                      cachedName="SourceRowVersion"
+                      externalMetadataColumnId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].ExternalColumns[SourceRowVersion]"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[SourceRowVersion]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].ExternalColumns[FechaKey]"
+                      dataType="i4"
+                      name="FechaKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].ExternalColumns[CustomerID]"
+                      dataType="wstr"
+                      length="5"
+                      name="CustomerID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].ExternalColumns[ProductID]"
+                      dataType="i4"
+                      name="ProductID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].ExternalColumns[EmployeeID]"
+                      dataType="i4"
+                      name="EmployeeID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].ExternalColumns[ShipperID]"
+                      dataType="i4"
+                      name="ShipperID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].ExternalColumns[OrderID]"
+                      dataType="i4"
+                      name="OrderID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].ExternalColumns[Cantidad]"
+                      dataType="i2"
+                      name="Cantidad" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].ExternalColumns[PrecioUnitario]"
+                      dataType="cy"
+                      name="PrecioUnitario" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].ExternalColumns[Descuento]"
+                      dataType="r4"
+                      name="Descuento" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].ExternalColumns[Flete]"
+                      dataType="cy"
+                      name="Flete" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input].ExternalColumns[SourceRowVersion]"
+                      dataType="bytes"
+                      length="8"
+                      name="SourceRowVersion" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Staging Sales\Destination stg_FactVentas.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Staging Sales\Destination stg_FactVentas.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging Sales\Destination stg_FactVentas.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Staging Sales\Destination stg_FactVentas.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging Sales\Destination stg_FactVentas.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Staging Sales\Source Sales Incremental"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Source Sales Incremental"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    CONVERT(INT, CONVERT(CHAR(8), CAST(o.OrderDate AS DATE), 112)) AS FechaKey,
+    o.CustomerID,
+    od.ProductID,
+    o.EmployeeID,
+    o.ShipVia AS ShipperID,
+    o.OrderID,
+    od.Quantity AS Cantidad,
+    od.UnitPrice AS PrecioUnitario,
+    od.Discount AS Descuento,
+    o.Freight AS Flete,
+    (
+        SELECT MAX(rv)
+        FROM (
+            SELECT o.[rowversion] AS rv
+            UNION ALL
+            SELECT od.[rowversion] AS rv
+        ) r
+    ) AS SourceRowVersion
+FROM dbo.Orders o
+INNER JOIN dbo.OrderDetails od
+    ON o.OrderID = od.OrderID
+WHERE o.OrderDate IS NOT NULL
+AND
+(
+    o.[rowversion] &gt; (
+        SELECT LastRowVersion
+        FROM DW_NorthWind_Practica.dbo.ETL_Control
+        WHERE NombreProceso = 'Load_FactVentas'
+    )
+    OR od.[rowversion] &gt; (
+        SELECT LastRowVersion
+        FROM DW_NorthWind_Practica.dbo.ETL_Control
+        WHERE NombreProceso = 'Load_FactVentas'
+    )
+)
+AND
+(
+    SELECT MAX(rv)
+    FROM (
+        SELECT o.[rowversion] AS rv
+        UNION ALL
+        SELECT od.[rowversion] AS rv
+    ) r
+) &lt;= (
+    SELECT DatabaseRowVersion
+    FROM DW_NorthWind_Practica.dbo.ETL_Control
+    WHERE NombreProceso = 'Load_FactVentas'
+);</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Staging Sales\Source Sales Incremental.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Valdivia.NorthWind_practica]"
+                  connectionManagerRefId="Package.ConnectionManagers[Valdivia.NorthWind_practica]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[FechaKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].ExternalColumns[FechaKey]"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[FechaKey]"
+                      name="FechaKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[CustomerID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].ExternalColumns[CustomerID]"
+                      length="5"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[CustomerID]"
+                      name="CustomerID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[ProductID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].ExternalColumns[ProductID]"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[ProductID]"
+                      name="ProductID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[EmployeeID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].ExternalColumns[EmployeeID]"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[EmployeeID]"
+                      name="EmployeeID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[ShipperID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].ExternalColumns[ShipperID]"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[ShipperID]"
+                      name="ShipperID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[OrderID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].ExternalColumns[OrderID]"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[OrderID]"
+                      name="OrderID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[Cantidad]"
+                      dataType="i2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].ExternalColumns[Cantidad]"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[Cantidad]"
+                      name="Cantidad"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[PrecioUnitario]"
+                      dataType="cy"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].ExternalColumns[PrecioUnitario]"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[PrecioUnitario]"
+                      name="PrecioUnitario"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[Descuento]"
+                      dataType="r4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].ExternalColumns[Descuento]"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[Descuento]"
+                      name="Descuento"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[Flete]"
+                      dataType="cy"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].ExternalColumns[Flete]"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[Flete]"
+                      name="Flete"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[SourceRowVersion]"
+                      dataType="bytes"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].ExternalColumns[SourceRowVersion]"
+                      length="8"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].Columns[SourceRowVersion]"
+                      name="SourceRowVersion"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].ExternalColumns[FechaKey]"
+                      dataType="i4"
+                      name="FechaKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].ExternalColumns[CustomerID]"
+                      dataType="wstr"
+                      length="5"
+                      name="CustomerID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].ExternalColumns[ProductID]"
+                      dataType="i4"
+                      name="ProductID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].ExternalColumns[EmployeeID]"
+                      dataType="i4"
+                      name="EmployeeID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].ExternalColumns[ShipperID]"
+                      dataType="i4"
+                      name="ShipperID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].ExternalColumns[OrderID]"
+                      dataType="i4"
+                      name="OrderID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].ExternalColumns[Cantidad]"
+                      dataType="i2"
+                      name="Cantidad" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].ExternalColumns[PrecioUnitario]"
+                      dataType="cy"
+                      name="PrecioUnitario" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].ExternalColumns[Descuento]"
+                      dataType="r4"
+                      name="Descuento" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].ExternalColumns[Flete]"
+                      dataType="cy"
+                      name="Flete" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output].ExternalColumns[SourceRowVersion]"
+                      dataType="bytes"
+                      length="8"
+                      name="SourceRowVersion" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Error Output].Columns[FechaKey]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Error Output].Columns[FechaKey]"
+                      name="FechaKey" />
+                    <outputColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Error Output].Columns[CustomerID]"
+                      dataType="wstr"
+                      length="5"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Error Output].Columns[CustomerID]"
+                      name="CustomerID" />
+                    <outputColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Error Output].Columns[ProductID]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Error Output].Columns[ProductID]"
+                      name="ProductID" />
+                    <outputColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Error Output].Columns[EmployeeID]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Error Output].Columns[EmployeeID]"
+                      name="EmployeeID" />
+                    <outputColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Error Output].Columns[ShipperID]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Error Output].Columns[ShipperID]"
+                      name="ShipperID" />
+                    <outputColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Error Output].Columns[OrderID]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Error Output].Columns[OrderID]"
+                      name="OrderID" />
+                    <outputColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Error Output].Columns[Cantidad]"
+                      dataType="i2"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Error Output].Columns[Cantidad]"
+                      name="Cantidad" />
+                    <outputColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Error Output].Columns[PrecioUnitario]"
+                      dataType="cy"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Error Output].Columns[PrecioUnitario]"
+                      name="PrecioUnitario" />
+                    <outputColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Error Output].Columns[Descuento]"
+                      dataType="r4"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Error Output].Columns[Descuento]"
+                      name="Descuento" />
+                    <outputColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Error Output].Columns[Flete]"
+                      dataType="cy"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Error Output].Columns[Flete]"
+                      name="Flete" />
+                    <outputColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Error Output].Columns[SourceRowVersion]"
+                      dataType="bytes"
+                      length="8"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Error Output].Columns[SourceRowVersion]"
+                      name="SourceRowVersion" />
+                    <outputColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load Staging Sales.Paths[OLE DB Source Output]"
+              endId="Package\Load Staging Sales\Destination stg_FactVentas.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load Staging Sales\Source Sales Incremental.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Sync FactSales"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{D45F5D51-5EAA-4C51-9802-C09B9ADB4180}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Sync FactSales"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B25010E-A948-42E9-B9D7-9A795A4577B6}"
+          SQLTask:SqlStatementSource="MERGE dbo.FactVentas AS destino&#xA;USING (&#xA;    SELECT&#xA;        s.FechaKey,&#xA;        dc.ClienteKey,&#xA;        dp.ProductoKey,&#xA;        de.EmpleadoKey,&#xA;        dt.TransportistaKey,&#xA;        s.OrderID,&#xA;        s.ProductID,&#xA;        s.Cantidad,&#xA;        s.PrecioUnitario,&#xA;        s.Descuento,&#xA;        s.Flete&#xA;    FROM dbo.stg_FactVentas s&#xA;    INNER JOIN dbo.DimCliente dc&#xA;        ON s.CustomerID = dc.CustomerID&#xA;    INNER JOIN dbo.DimProducto dp&#xA;        ON s.ProductID = dp.ProductID&#xA;    INNER JOIN dbo.DimEmpleado de&#xA;        ON s.EmployeeID = de.EmployeeID&#xA;    LEFT JOIN dbo.DimTransportista dt&#xA;        ON s.ShipperID = dt.ShipperID&#xA;) AS origen&#xA;ON destino.OrderID = origen.OrderID&#xA;AND destino.ProductID = origen.ProductID&#xA;&#xA;WHEN MATCHED THEN&#xA;    UPDATE SET&#xA;        destino.FechaKey = origen.FechaKey,&#xA;        destino.ClienteKey = origen.ClienteKey,&#xA;        destino.ProductoKey = origen.ProductoKey,&#xA;        destino.EmpleadoKey = origen.EmpleadoKey,&#xA;        destino.TransportistaKey = origen.TransportistaKey,&#xA;        destino.Cantidad = origen.Cantidad,&#xA;        destino.PrecioUnitario = origen.PrecioUnitario,&#xA;        destino.Descuento = origen.Descuento,&#xA;        destino.Flete = origen.Flete&#xA;&#xA;WHEN NOT MATCHED BY TARGET THEN&#xA;    INSERT (&#xA;        FechaKey,&#xA;        ClienteKey,&#xA;        ProductoKey,&#xA;        EmpleadoKey,&#xA;        TransportistaKey,&#xA;        OrderID,&#xA;        ProductID,&#xA;        Cantidad,&#xA;        PrecioUnitario,&#xA;        Descuento,&#xA;        Flete&#xA;    )&#xA;    VALUES (&#xA;        origen.FechaKey,&#xA;        origen.ClienteKey,&#xA;        origen.ProductoKey,&#xA;        origen.EmpleadoKey,&#xA;        origen.TransportistaKey,&#xA;        origen.OrderID,&#xA;        origen.ProductID,&#xA;        origen.Cantidad,&#xA;        origen.PrecioUnitario,&#xA;        origen.Descuento,&#xA;        origen.Flete&#xA;    );" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Update Config Sales"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{CC1284BE-962A-4456-A0AE-7903E26EBDB8}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Update Config Sales"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B25010E-A948-42E9-B9D7-9A795A4577B6}"
+          SQLTask:SqlStatementSource="UPDATE dbo.ETL_Control&#xA;SET&#xA;    LastRowVersion = DatabaseRowVersion,&#xA;    FechaUltimaCarga = GETDATE()&#xA;WHERE NombreProceso = 'Load_FactVentas';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{A0DF02FE-298E-43AA-8D52-7CF210E26DA8}"
+      DTS:From="Package\Get Database RowVersion Sales"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Clean Staging Sales" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{FDB4A274-2418-4F91-B404-2628E10E622F}"
+      DTS:From="Package\Clean Staging Sales"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Load Staging Sales" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{882DE6AF-873F-44B3-9D56-6699E98CDED2}"
+      DTS:From="Package\Load Staging Sales"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Sync FactSales" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{0CA63FE4-B18F-41F1-9883-6D4CCC93C428}"
+      DTS:From="Package\Sync FactSales"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Update Config Sales" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="229.333333333334,42.6666666666667"
+          Id="Package\Get Database RowVersion Sales"
+          TopLeft="227.499989829958,24.0499988532067" />
+        <NodeLayout
+          Size="172,42.6666666666667"
+          Id="Package\Clean Staging Sales"
+          TopLeft="255.624988572672,111.799994668961" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="341.895822534648,66.7166655198733">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,45.0833291490874"
+              Start="0,0"
+              End="0,37.5833291490874">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.5833291490874" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="168,42.6666666666667"
+          Id="Package\Load Staging Sales"
+          TopLeft="259.374988405034,190.449990918637" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="342.499988488853,154.466661335627">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,35.9833295830092"
+              Start="0,0"
+              End="0,28.4833295830092">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.4833295830092" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="149.333333333334,42.6666666666667"
+          Id="Package\Sync FactSales"
+          TopLeft="267.499988041818,269.099987168312" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="342.77082155676,233.116657585303">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,35.9833295830091"
+              Start="0,0"
+              End="0,28.4833295830091">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.4833295830091" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="174.666666666667,42.6666666666667"
+          Id="Package\Update Config Sales"
+          TopLeft="258.124988460914,348.399983386994" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="343.812488251366,311.766653834979">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,36.633329552015"
+              Start="0,0"
+              End="0,29.133329552015">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.133329552015" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load Staging Sales">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="198.666666666667,42.6666666666667"
+          Id="Package\Load Staging Sales\Source Sales Incremental"
+          TopLeft="108.124995166436,94.2499955058099" />
+        <NodeLayout
+          Size="208,42.6666666666667"
+          Id="Package\Load Staging Sales\Destination stg_FactVentas"
+          TopLeft="366.24998362735,98.1499953198434" />
+        <EdgeLayout
+          Id="Package\Load Staging Sales.Paths[OLE DB Source Output]"
+          TopLeft="306.791661833103,117.53332874616">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="59.4583217942471,0"
+              Start="0,0"
+              End="51.9583217942471,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="51.9583217942471,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Staging Sales\Source Sales Incremental">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Staging Sales\Destination stg_FactVentas">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

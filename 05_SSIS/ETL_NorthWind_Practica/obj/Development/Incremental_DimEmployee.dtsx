@@ -1,0 +1,821 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/13/2026 11:04:40 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="VALDIVIA"
+  DTS:CreatorName="VALDIVIA\alexp"
+  DTS:DTSID="{7F88F16E-52AE-4342-A6B6-1A9C921AF152}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="7"
+  DTS:VersionGUID="{DBD48835-FC6A-42D2-B909-005B8752A2E8}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Valdivia.DW_NorthWind_Practica]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{B4529D2A-A82B-49DB-93BA-D15DCDF756F3}"
+      DTS:ObjectName="Valdivia.DW_NorthWind_Practica">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=Valdivia;Initial Catalog=DW_NorthWind_Practica;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{B4529D2A-A82B-49DB-93BA-D15DCDF756F3}Valdivia.DW_NorthWind_Practica;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Valdivia.NorthWind_practica]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{A4E32DA4-049D-4041-A786-0CEB442FB5C7}"
+      DTS:ObjectName="Valdivia.NorthWind_practica">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=Valdivia;Initial Catalog=NorthWind_practica;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{A4E32DA4-049D-4041-A786-0CEB442FB5C7}Valdivia.NorthWind_practica;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Clean Staging Employee"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{A9FFF3BF-6FE6-4D85-AAEA-CBEBD3CBC09E}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Clean Staging Employee"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{B4529D2A-A82B-49DB-93BA-D15DCDF756F3}"
+          SQLTask:SqlStatementSource="DELETE FROM dbo.stg_DimEmpleado;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Get Database RowVersion Employee"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{D32D1F83-2B2F-42A0-93EF-7DD5929DB43E}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Get Database RowVersion Employee"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{B4529D2A-A82B-49DB-93BA-D15DCDF756F3}"
+          SQLTask:SqlStatementSource="UPDATE dbo.ETL_Control&#xA;SET DatabaseRowVersion = (&#xA;    SELECT ISNULL(MAX([rowversion]), 0x0000000000000000)&#xA;    FROM NorthWind_practica.dbo.Employees&#xA;)&#xA;WHERE NombreProceso = 'Load_DimEmpleado';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load Staging Employee"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{ADC188D4-57BE-4E7F-8DD7-FAB1A7FB5D0E}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load Staging Employee"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load Staging Employee\Destination stg_DimEmpleado"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Destination stg_DimEmpleado"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[stg_DimEmpleado]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Staging Employee\Destination stg_DimEmpleado.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Valdivia.DW_NorthWind_Practica]"
+                  connectionManagerRefId="Package.ConnectionManagers[Valdivia.DW_NorthWind_Practica]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Staging Employee\Destination stg_DimEmpleado.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Staging Employee\Destination stg_DimEmpleado.Inputs[OLE DB Destination Input].Columns[EmployeeID]"
+                      cachedDataType="i4"
+                      cachedName="EmployeeID"
+                      externalMetadataColumnId="Package\Load Staging Employee\Destination stg_DimEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[EmployeeID]"
+                      lineageId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].Columns[EmployeeID]" />
+                    <inputColumn
+                      refId="Package\Load Staging Employee\Destination stg_DimEmpleado.Inputs[OLE DB Destination Input].Columns[NombreEmpleado]"
+                      cachedDataType="wstr"
+                      cachedLength="31"
+                      cachedName="NombreEmpleado"
+                      externalMetadataColumnId="Package\Load Staging Employee\Destination stg_DimEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[NombreEmpleado]"
+                      lineageId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].Columns[NombreEmpleado]" />
+                    <inputColumn
+                      refId="Package\Load Staging Employee\Destination stg_DimEmpleado.Inputs[OLE DB Destination Input].Columns[Cargo]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="Cargo"
+                      externalMetadataColumnId="Package\Load Staging Employee\Destination stg_DimEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[Cargo]"
+                      lineageId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].Columns[Cargo]" />
+                    <inputColumn
+                      refId="Package\Load Staging Employee\Destination stg_DimEmpleado.Inputs[OLE DB Destination Input].Columns[Ciudad]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="Ciudad"
+                      externalMetadataColumnId="Package\Load Staging Employee\Destination stg_DimEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[Ciudad]"
+                      lineageId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].Columns[Ciudad]" />
+                    <inputColumn
+                      refId="Package\Load Staging Employee\Destination stg_DimEmpleado.Inputs[OLE DB Destination Input].Columns[Region]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="Region"
+                      externalMetadataColumnId="Package\Load Staging Employee\Destination stg_DimEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[Region]"
+                      lineageId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].Columns[Region]" />
+                    <inputColumn
+                      refId="Package\Load Staging Employee\Destination stg_DimEmpleado.Inputs[OLE DB Destination Input].Columns[Pais]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="Pais"
+                      externalMetadataColumnId="Package\Load Staging Employee\Destination stg_DimEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[Pais]"
+                      lineageId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].Columns[Pais]" />
+                    <inputColumn
+                      refId="Package\Load Staging Employee\Destination stg_DimEmpleado.Inputs[OLE DB Destination Input].Columns[FechaContratacion]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaContratacion"
+                      externalMetadataColumnId="Package\Load Staging Employee\Destination stg_DimEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[FechaContratacion]"
+                      lineageId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].Columns[FechaContratacion]" />
+                    <inputColumn
+                      refId="Package\Load Staging Employee\Destination stg_DimEmpleado.Inputs[OLE DB Destination Input].Columns[SourceRowVersion]"
+                      cachedDataType="bytes"
+                      cachedLength="8"
+                      cachedName="SourceRowVersion"
+                      externalMetadataColumnId="Package\Load Staging Employee\Destination stg_DimEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[SourceRowVersion]"
+                      lineageId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].Columns[SourceRowVersion]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Employee\Destination stg_DimEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[EmployeeID]"
+                      dataType="i4"
+                      name="EmployeeID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Employee\Destination stg_DimEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[NombreEmpleado]"
+                      dataType="wstr"
+                      length="60"
+                      name="NombreEmpleado" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Employee\Destination stg_DimEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[Cargo]"
+                      dataType="wstr"
+                      length="30"
+                      name="Cargo" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Employee\Destination stg_DimEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[Ciudad]"
+                      dataType="wstr"
+                      length="15"
+                      name="Ciudad" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Employee\Destination stg_DimEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[Region]"
+                      dataType="wstr"
+                      length="15"
+                      name="Region" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Employee\Destination stg_DimEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[Pais]"
+                      dataType="wstr"
+                      length="15"
+                      name="Pais" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Employee\Destination stg_DimEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[FechaContratacion]"
+                      dataType="dbDate"
+                      name="FechaContratacion" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Employee\Destination stg_DimEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[SourceRowVersion]"
+                      dataType="bytes"
+                      length="8"
+                      name="SourceRowVersion" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Staging Employee\Destination stg_DimEmpleado.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load Staging Employee\Destination stg_DimEmpleado.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Staging Employee\Destination stg_DimEmpleado.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging Employee\Destination stg_DimEmpleado.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Staging Employee\Destination stg_DimEmpleado.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging Employee\Destination stg_DimEmpleado.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Staging Employee\Source Employees Incremental"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Source Employees Incremental"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    e.EmployeeID,
+    e.FirstName + ' ' + e.LastName AS NombreEmpleado,
+    e.Title AS Cargo,
+    e.City AS Ciudad,
+    e.Region,
+    e.Country AS Pais,
+    CAST(e.HireDate AS DATE) AS FechaContratacion,
+    e.[rowversion] AS SourceRowVersion
+FROM dbo.Employees e
+WHERE e.[rowversion] &gt; (
+    SELECT LastRowVersion
+    FROM DW_NorthWind_Practica.dbo.ETL_Control
+    WHERE NombreProceso = 'Load_DimEmpleado'
+)
+AND e.[rowversion] &lt;= (
+    SELECT DatabaseRowVersion
+    FROM DW_NorthWind_Practica.dbo.ETL_Control
+    WHERE NombreProceso = 'Load_DimEmpleado'
+);</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Staging Employee\Source Employees Incremental.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Valdivia.NorthWind_practica]"
+                  connectionManagerRefId="Package.ConnectionManagers[Valdivia.NorthWind_practica]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].Columns[EmployeeID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].ExternalColumns[EmployeeID]"
+                      lineageId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].Columns[EmployeeID]"
+                      name="EmployeeID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].Columns[NombreEmpleado]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].ExternalColumns[NombreEmpleado]"
+                      length="31"
+                      lineageId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].Columns[NombreEmpleado]"
+                      name="NombreEmpleado"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].Columns[Cargo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].ExternalColumns[Cargo]"
+                      length="30"
+                      lineageId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].Columns[Cargo]"
+                      name="Cargo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].Columns[Ciudad]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].ExternalColumns[Ciudad]"
+                      length="15"
+                      lineageId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].Columns[Ciudad]"
+                      name="Ciudad"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].Columns[Region]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].ExternalColumns[Region]"
+                      length="15"
+                      lineageId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].Columns[Region]"
+                      name="Region"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].Columns[Pais]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].ExternalColumns[Pais]"
+                      length="15"
+                      lineageId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].Columns[Pais]"
+                      name="Pais"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].Columns[FechaContratacion]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].ExternalColumns[FechaContratacion]"
+                      lineageId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].Columns[FechaContratacion]"
+                      name="FechaContratacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].Columns[SourceRowVersion]"
+                      dataType="bytes"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].ExternalColumns[SourceRowVersion]"
+                      length="8"
+                      lineageId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].Columns[SourceRowVersion]"
+                      name="SourceRowVersion"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].ExternalColumns[EmployeeID]"
+                      dataType="i4"
+                      name="EmployeeID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].ExternalColumns[NombreEmpleado]"
+                      dataType="wstr"
+                      length="31"
+                      name="NombreEmpleado" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].ExternalColumns[Cargo]"
+                      dataType="wstr"
+                      length="30"
+                      name="Cargo" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].ExternalColumns[Ciudad]"
+                      dataType="wstr"
+                      length="15"
+                      name="Ciudad" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].ExternalColumns[Region]"
+                      dataType="wstr"
+                      length="15"
+                      name="Region" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].ExternalColumns[Pais]"
+                      dataType="wstr"
+                      length="15"
+                      name="Pais" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].ExternalColumns[FechaContratacion]"
+                      dataType="dbDate"
+                      name="FechaContratacion" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output].ExternalColumns[SourceRowVersion]"
+                      dataType="bytes"
+                      length="8"
+                      name="SourceRowVersion" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Error Output].Columns[EmployeeID]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Error Output].Columns[EmployeeID]"
+                      name="EmployeeID" />
+                    <outputColumn
+                      refId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Error Output].Columns[NombreEmpleado]"
+                      dataType="wstr"
+                      length="31"
+                      lineageId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Error Output].Columns[NombreEmpleado]"
+                      name="NombreEmpleado" />
+                    <outputColumn
+                      refId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Error Output].Columns[Cargo]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Error Output].Columns[Cargo]"
+                      name="Cargo" />
+                    <outputColumn
+                      refId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Error Output].Columns[Ciudad]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Error Output].Columns[Ciudad]"
+                      name="Ciudad" />
+                    <outputColumn
+                      refId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Error Output].Columns[Region]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Error Output].Columns[Region]"
+                      name="Region" />
+                    <outputColumn
+                      refId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Error Output].Columns[Pais]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Error Output].Columns[Pais]"
+                      name="Pais" />
+                    <outputColumn
+                      refId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Error Output].Columns[FechaContratacion]"
+                      dataType="dbDate"
+                      lineageId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Error Output].Columns[FechaContratacion]"
+                      name="FechaContratacion" />
+                    <outputColumn
+                      refId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Error Output].Columns[SourceRowVersion]"
+                      dataType="bytes"
+                      length="8"
+                      lineageId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Error Output].Columns[SourceRowVersion]"
+                      name="SourceRowVersion" />
+                    <outputColumn
+                      refId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load Staging Employee.Paths[OLE DB Source Output]"
+              endId="Package\Load Staging Employee\Destination stg_DimEmpleado.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load Staging Employee\Source Employees Incremental.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Sync Employee Dimension"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{530EB137-46FA-4503-BBF9-0F23E9F98779}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Sync Employee Dimension"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{B4529D2A-A82B-49DB-93BA-D15DCDF756F3}"
+          SQLTask:SqlStatementSource="MERGE dbo.DimEmpleado AS destino&#xA;USING dbo.stg_DimEmpleado AS origen&#xA;    ON destino.EmployeeID = origen.EmployeeID&#xA;WHEN MATCHED THEN&#xA;    UPDATE SET&#xA;        destino.NombreEmpleado = origen.NombreEmpleado,&#xA;        destino.Cargo = origen.Cargo,&#xA;        destino.Ciudad = origen.Ciudad,&#xA;        destino.Region = origen.Region,&#xA;        destino.Pais = origen.Pais,&#xA;        destino.FechaContratacion = origen.FechaContratacion&#xA;WHEN NOT MATCHED BY TARGET THEN&#xA;    INSERT (&#xA;        EmployeeID,&#xA;        NombreEmpleado,&#xA;        Cargo,&#xA;        Ciudad,&#xA;        Region,&#xA;        Pais,&#xA;        FechaContratacion&#xA;    )&#xA;    VALUES (&#xA;        origen.EmployeeID,&#xA;        origen.NombreEmpleado,&#xA;        origen.Cargo,&#xA;        origen.Ciudad,&#xA;        origen.Region,&#xA;        origen.Pais,&#xA;        origen.FechaContratacion&#xA;    );" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Update Config Employee"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{8FEE25D3-1951-46FD-AC9A-1333E128FC71}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Update Config Employee"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{B4529D2A-A82B-49DB-93BA-D15DCDF756F3}"
+          SQLTask:SqlStatementSource="UPDATE dbo.ETL_Control&#xA;SET&#xA;    LastRowVersion = DatabaseRowVersion,&#xA;    FechaUltimaCarga = GETDATE()&#xA;WHERE NombreProceso = 'Load_DimEmpleado';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{EFB90DAC-8438-419A-8240-0194216DB9CA}"
+      DTS:From="Package\Get Database RowVersion Employee"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Clean Staging Employee" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{4E237ECA-05DE-42EB-B60A-AA569F2C6C4B}"
+      DTS:From="Package\Clean Staging Employee"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Load Staging Employee" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{76985A9D-4365-4848-9458-62F753FB96AE}"
+      DTS:From="Package\Load Staging Employee"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Sync Employee Dimension" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{914EC48D-D806-42F8-AC21-32A81D178771}"
+      DTS:From="Package\Sync Employee Dimension"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Update Config Employee" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="250.666666666667,42.6666666666667"
+          Id="Package\Get Database RowVersion Employee"
+          TopLeft="228.749989774078,36.3999982643128" />
+        <NodeLayout
+          Size="193.333333333334,42.6666666666667"
+          Id="Package\Clean Staging Employee"
+          TopLeft="261.874988293276,114.399994544983" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="356.312489033677,79.0666649309795">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,35.3333296140035"
+              Start="0,0"
+              End="0,27.8333296140035">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.8333296140035" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="189.333333333334,42.6666666666667"
+          Id="Package\Load Staging Employee"
+          TopLeft="268.124988013879,187.199991073609" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="360.666654820244,157.06666121165">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,30.133329861959"
+              Start="0,0"
+              End="0,22.633329861959">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.633329861959" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="202.666666666667,42.6666666666667"
+          Id="Package\Sync Employee Dimension"
+          TopLeft="253.749988656491,261.949987509251" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="358.937488335185,229.866657740275">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,32.0833297689758"
+              Start="0,0"
+              End="0,24.5833297689758">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.5833297689758" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="196,42.6666666666667"
+          Id="Package\Update Config Employee"
+          TopLeft="258.749988432974,334.749984037877" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="355.916655211399,304.616654175918">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,30.1333298619589"
+              Start="0,0"
+              End="0,22.6333298619589">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.6333298619589" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load Staging Employee">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="225.333333333334,42.6666666666667"
+          Id="Package\Load Staging Employee\Source Employees Incremental"
+          TopLeft="120.624994607642,73.4499964976312" />
+        <NodeLayout
+          Size="221.333333333334,42.6666666666667"
+          Id="Package\Load Staging Employee\Destination stg_DimEmpleado"
+          TopLeft="373.749983292074,72.7999965286256" />
+        <EdgeLayout
+          Id="Package\Load Staging Employee.Paths[OLE DB Source Output]"
+          TopLeft="345.958327940976,94.4583298464617">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="27.7916553510978,0"
+              Start="0,0"
+              End="20.2916553510978,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="20.2916553510978,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Staging Employee\Source Employees Incremental">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Staging Employee\Destination stg_DimEmpleado">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

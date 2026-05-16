@@ -1,0 +1,6 @@
+C:\Users\alexp\OneDrive\Desktop\Ciencias de Datos\modulo 2\NorthWind_SQLServer_OLTP_DW\04_DACPAC\NorthWind_Practica_DACPAC\bin\Debug\NorthWind_Practica_DACPAC.dacpac
+C:\Users\alexp\OneDrive\Desktop\Ciencias de Datos\modulo 2\NorthWind_SQLServer_OLTP_DW\04_DACPAC\NorthWind_Practica_DACPAC\bin\Debug\NorthWind_Practica_DACPAC.dll
+C:\Users\alexp\OneDrive\Desktop\Ciencias de Datos\modulo 2\NorthWind_SQLServer_OLTP_DW\04_DACPAC\NorthWind_Practica_DACPAC\bin\Debug\NorthWind_Practica_DACPAC.pdb
+C:\Users\alexp\OneDrive\Desktop\Ciencias de Datos\modulo 2\NorthWind_SQLServer_OLTP_DW\04_DACPAC\NorthWind_Practica_DACPAC\obj\Debug\NorthWind_Practica_DACPAC.sqlproj.AssemblyReference.cache
+C:\Users\alexp\OneDrive\Desktop\Ciencias de Datos\modulo 2\NorthWind_SQLServer_OLTP_DW\04_DACPAC\NorthWind_Practica_DACPAC\obj\Debug\NorthWind_Practica_DACPAC.dll
+C:\Users\alexp\OneDrive\Desktop\Ciencias de Datos\modulo 2\NorthWind_SQLServer_OLTP_DW\04_DACPAC\NorthWind_Practica_DACPAC\obj\Debug\NorthWind_Practica_DACPAC.pdb

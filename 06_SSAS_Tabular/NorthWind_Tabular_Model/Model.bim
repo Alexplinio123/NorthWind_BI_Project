@@ -1,0 +1,525 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "SQL/Valdivia;DW_NorthWind_Practica",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": "Valdivia",
+            "database": "DW_NorthWind_Practica"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "Windows",
+          "kind": "SQL",
+          "path": "valdivia;DW_NorthWind_Practica",
+          "Username": "VALDIVIA\\alexp",
+          "EncryptConnection": false
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "Cliente",
+        "columns": [
+          {
+            "name": "ClienteKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "ClienteKey"
+          },
+          {
+            "name": "CustomerID",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "CustomerID"
+          },
+          {
+            "name": "NombreEmpresa",
+            "dataType": "string",
+            "sourceColumn": "NombreEmpresa"
+          },
+          {
+            "name": "NombreContacto",
+            "dataType": "string",
+            "sourceColumn": "NombreContacto"
+          },
+          {
+            "name": "CargoContacto",
+            "dataType": "string",
+            "sourceColumn": "CargoContacto"
+          },
+          {
+            "name": "Ciudad",
+            "dataType": "string",
+            "sourceColumn": "Ciudad"
+          },
+          {
+            "name": "Region",
+            "dataType": "string",
+            "sourceColumn": "Region"
+          },
+          {
+            "name": "Pais",
+            "dataType": "string",
+            "sourceColumn": "Pais"
+          },
+          {
+            "name": "CodigoPostal",
+            "dataType": "string",
+            "sourceColumn": "CodigoPostal"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/Valdivia;DW_NorthWind_Practica\",",
+                "    dbo_DimCliente = Source{[Schema=\"dbo\",Item=\"DimCliente\"]}[Data]",
+                "in",
+                "    dbo_DimCliente"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Empleado",
+        "columns": [
+          {
+            "name": "EmpleadoKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "EmpleadoKey"
+          },
+          {
+            "name": "EmployeeID",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "EmployeeID"
+          },
+          {
+            "name": "NombreEmpleado",
+            "dataType": "string",
+            "sourceColumn": "NombreEmpleado"
+          },
+          {
+            "name": "Cargo",
+            "dataType": "string",
+            "sourceColumn": "Cargo"
+          },
+          {
+            "name": "Ciudad",
+            "dataType": "string",
+            "sourceColumn": "Ciudad"
+          },
+          {
+            "name": "Region",
+            "dataType": "string",
+            "sourceColumn": "Region"
+          },
+          {
+            "name": "Pais",
+            "dataType": "string",
+            "sourceColumn": "Pais"
+          },
+          {
+            "name": "FechaContratacion",
+            "dataType": "dateTime",
+            "sourceColumn": "FechaContratacion"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/Valdivia;DW_NorthWind_Practica\",",
+                "    dbo_DimEmpleado = Source{[Schema=\"dbo\",Item=\"DimEmpleado\"]}[Data]",
+                "in",
+                "    dbo_DimEmpleado"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Fecha",
+        "columns": [
+          {
+            "name": "FechaKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "FechaKey"
+          },
+          {
+            "name": "Fecha",
+            "dataType": "dateTime",
+            "sourceColumn": "Fecha"
+          },
+          {
+            "name": "Anio",
+            "dataType": "int64",
+            "sourceColumn": "Anio"
+          },
+          {
+            "name": "Mes",
+            "dataType": "int64",
+            "sourceColumn": "Mes"
+          },
+          {
+            "name": "NombreMes",
+            "dataType": "string",
+            "sourceColumn": "NombreMes"
+          },
+          {
+            "name": "Trimestre",
+            "dataType": "int64",
+            "sourceColumn": "Trimestre"
+          },
+          {
+            "name": "Dia",
+            "dataType": "int64",
+            "sourceColumn": "Dia"
+          },
+          {
+            "name": "DiaSemana",
+            "dataType": "int64",
+            "sourceColumn": "DiaSemana"
+          },
+          {
+            "name": "NombreDiaSemana",
+            "dataType": "string",
+            "sourceColumn": "NombreDiaSemana"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/Valdivia;DW_NorthWind_Practica\",",
+                "    dbo_DimFecha = Source{[Schema=\"dbo\",Item=\"DimFecha\"]}[Data]",
+                "in",
+                "    dbo_DimFecha"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Producto",
+        "columns": [
+          {
+            "name": "ProductoKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "ProductoKey"
+          },
+          {
+            "name": "ProductID",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "ProductID"
+          },
+          {
+            "name": "NombreProducto",
+            "dataType": "string",
+            "sourceColumn": "NombreProducto"
+          },
+          {
+            "name": "Categoria",
+            "dataType": "string",
+            "sourceColumn": "Categoria"
+          },
+          {
+            "name": "Proveedor",
+            "dataType": "string",
+            "sourceColumn": "Proveedor"
+          },
+          {
+            "name": "CantidadPorUnidad",
+            "dataType": "string",
+            "sourceColumn": "CantidadPorUnidad"
+          },
+          {
+            "name": "PrecioUnitario",
+            "dataType": "decimal",
+            "sourceColumn": "PrecioUnitario"
+          },
+          {
+            "name": "Descontinuado",
+            "dataType": "boolean",
+            "sourceColumn": "Descontinuado"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/Valdivia;DW_NorthWind_Practica\",",
+                "    dbo_DimProducto = Source{[Schema=\"dbo\",Item=\"DimProducto\"]}[Data]",
+                "in",
+                "    dbo_DimProducto"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Transportista",
+        "columns": [
+          {
+            "name": "TransportistaKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "TransportistaKey"
+          },
+          {
+            "name": "ShipperID",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "ShipperID"
+          },
+          {
+            "name": "NombreTransportista",
+            "dataType": "string",
+            "sourceColumn": "NombreTransportista"
+          },
+          {
+            "name": "Telefono",
+            "dataType": "string",
+            "sourceColumn": "Telefono"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/Valdivia;DW_NorthWind_Practica\",",
+                "    dbo_DimTransportista = Source{[Schema=\"dbo\",Item=\"DimTransportista\"]}[Data]",
+                "in",
+                "    dbo_DimTransportista"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Ventas",
+        "columns": [
+          {
+            "name": "VentaKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "VentaKey"
+          },
+          {
+            "name": "FechaKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "FechaKey"
+          },
+          {
+            "name": "ClienteKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "ClienteKey"
+          },
+          {
+            "name": "ProductoKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "ProductoKey"
+          },
+          {
+            "name": "EmpleadoKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "EmpleadoKey"
+          },
+          {
+            "name": "TransportistaKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "TransportistaKey"
+          },
+          {
+            "name": "OrderID",
+            "dataType": "int64",
+            "sourceColumn": "OrderID"
+          },
+          {
+            "name": "ProductID",
+            "dataType": "int64",
+            "sourceColumn": "ProductID"
+          },
+          {
+            "name": "Cantidad",
+            "dataType": "int64",
+            "sourceColumn": "Cantidad"
+          },
+          {
+            "name": "PrecioUnitario",
+            "dataType": "decimal",
+            "sourceColumn": "PrecioUnitario"
+          },
+          {
+            "name": "Descuento",
+            "dataType": "double",
+            "sourceColumn": "Descuento"
+          },
+          {
+            "name": "Flete",
+            "dataType": "decimal",
+            "sourceColumn": "Flete"
+          },
+          {
+            "name": "ImporteBruto",
+            "dataType": "decimal",
+            "sourceColumn": "ImporteBruto"
+          },
+          {
+            "name": "ImporteDescuento",
+            "dataType": "double",
+            "sourceColumn": "ImporteDescuento"
+          },
+          {
+            "name": "ImporteNeto",
+            "dataType": "double",
+            "sourceColumn": "ImporteNeto"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/Valdivia;DW_NorthWind_Practica\",",
+                "    dbo_FactVentas = Source{[Schema=\"dbo\",Item=\"FactVentas\"]}[Data]",
+                "in",
+                "    dbo_FactVentas"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Cantidad Vendida",
+            "expression": "SUM([Cantidad])"
+          },
+          {
+            "name": "otal Flete",
+            "expression": "SUM([Flete])",
+            "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00",
+            "annotations": [
+              {
+                "name": "Format",
+                "value": "<Format Format=\"Currency\" Accuracy=\"2\" ThousandSeparator=\"True\"><Currency LCID=\"1033\" DisplayName=\"$ English (United States)\" Symbol=\"$\" PositivePattern=\"0\" NegativePattern=\"0\" /></Format>"
+              }
+            ]
+          },
+          {
+            "name": "Importe Bruto",
+            "expression": "SUM([ImporteBruto])",
+            "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00",
+            "annotations": [
+              {
+                "name": "Format",
+                "value": "<Format Format=\"Currency\" Accuracy=\"2\" ThousandSeparator=\"True\"><Currency LCID=\"1033\" DisplayName=\"$ English (United States)\" Symbol=\"$\" PositivePattern=\"0\" NegativePattern=\"0\" /></Format>"
+              }
+            ]
+          },
+          {
+            "name": "Total Descuento",
+            "expression": "SUM([ImporteDescuento])"
+          },
+          {
+            "name": "Total Ventas",
+            "expression": "SUM([ImporteNeto])"
+          },
+          {
+            "name": "Total Pedidos",
+            "expression": "DISTINCTCOUNT([OrderID])"
+          },
+          {
+            "name": "Promedio Venta",
+            "expression": "DIVIDE([Total Ventas], [Total Pedidos])"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "d29ca39b-a6a8-4aee-b20a-5e11e2edbd01",
+        "fromTable": "Ventas",
+        "fromColumn": "ClienteKey",
+        "toTable": "Cliente",
+        "toColumn": "ClienteKey"
+      },
+      {
+        "name": "8e9f2a36-cf6c-4fa1-9607-977411cc083b",
+        "fromTable": "Ventas",
+        "fromColumn": "EmpleadoKey",
+        "toTable": "Empleado",
+        "toColumn": "EmpleadoKey"
+      },
+      {
+        "name": "786fc887-9f53-4409-93c5-0332f2402eae",
+        "fromTable": "Ventas",
+        "fromColumn": "FechaKey",
+        "toTable": "Fecha",
+        "toColumn": "FechaKey"
+      },
+      {
+        "name": "71539917-06c8-41e9-9f09-d7fe94cef2fc",
+        "fromTable": "Ventas",
+        "fromColumn": "ProductoKey",
+        "toTable": "Producto",
+        "toColumn": "ProductoKey"
+      },
+      {
+        "name": "ed57b179-4ede-4644-a6e7-4fa685abefbc",
+        "fromTable": "Ventas",
+        "fromColumn": "TransportistaKey",
+        "toTable": "Transportista",
+        "toColumn": "TransportistaKey"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "700"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}

@@ -1,0 +1,865 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/9/2026 10:01:05 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="VALDIVIA"
+  DTS:CreatorName="VALDIVIA\alexp"
+  DTS:DTSID="{F01B1197-8B60-400B-B68C-F2E105E3C2F4}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Incremental_DimCliente"
+  DTS:PackageType="5"
+  DTS:VersionBuild="6"
+  DTS:VersionGUID="{C0E18635-BB65-40BC-960C-B0F2127B207D}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Valdivia.DW_NorthWind_Practica]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{F67CA3FD-E7B4-4C5C-A051-EA66D01F6511}"
+      DTS:ObjectName="Valdivia.DW_NorthWind_Practica">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=Valdivia;Initial Catalog=DW_NorthWind_Practica;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Incremental_DimCliente dtsx-{F67CA3FD-E7B4-4C5C-A051-EA66D01F6511}Valdivia.DW_NorthWind_Practica;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Valdivia.NorthWind_practica]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{DB171F37-C746-4BE7-89B2-51407211D48E}"
+      DTS:ObjectName="Valdivia.NorthWind_practica">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=Valdivia;Initial Catalog=NorthWind_practica;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Incremental_DimCliente dtsx-{DB171F37-C746-4BE7-89B2-51407211D48E}Valdivia.NorthWind_practica;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Clean Staging Cliente"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{8DD7B58B-1422-4627-A700-C386C42B3D06}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Clean Staging Cliente"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{F67CA3FD-E7B4-4C5C-A051-EA66D01F6511}"
+          SQLTask:SqlStatementSource="DELETE FROM dbo.stg_DimCliente;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Get Database RowVersion Cliente"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{BA2B79DD-91CF-4A2A-A946-5242072F63C2}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Get Database RowVersion Cliente"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{F67CA3FD-E7B4-4C5C-A051-EA66D01F6511}"
+          SQLTask:SqlStatementSource="UPDATE dbo.ETL_Control&#xA;SET DatabaseRowVersion = (&#xA;    SELECT ISNULL(MAX([rowversion]), 0x0000000000000000)&#xA;    FROM NorthWind_practica.dbo.Customers&#xA;)&#xA;WHERE NombreProceso = 'Load_DimCliente';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load Staging Cliente"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{A8BEA33C-95AB-4B42-A623-C7CCFCC07BE8}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load Staging Cliente"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load Staging Cliente\Destino stg_DimCliente"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Destino stg_DimCliente"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[stg_DimCliente]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Staging Cliente\Destino stg_DimCliente.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Valdivia.DW_NorthWind_Practica]"
+                  connectionManagerRefId="Package.ConnectionManagers[Valdivia.DW_NorthWind_Practica]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input].Columns[CustomerID]"
+                      cachedDataType="wstr"
+                      cachedLength="5"
+                      cachedName="CustomerID"
+                      externalMetadataColumnId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[CustomerID]"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].Columns[CustomerID]" />
+                    <inputColumn
+                      refId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input].Columns[NombreEmpresa]"
+                      cachedDataType="wstr"
+                      cachedLength="40"
+                      cachedName="NombreEmpresa"
+                      externalMetadataColumnId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[NombreEmpresa]"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].Columns[NombreEmpresa]" />
+                    <inputColumn
+                      refId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input].Columns[NombreContacto]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="NombreContacto"
+                      externalMetadataColumnId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[NombreContacto]"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].Columns[NombreContacto]" />
+                    <inputColumn
+                      refId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input].Columns[CargoContacto]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="CargoContacto"
+                      externalMetadataColumnId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[CargoContacto]"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].Columns[CargoContacto]" />
+                    <inputColumn
+                      refId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input].Columns[Ciudad]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="Ciudad"
+                      externalMetadataColumnId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[Ciudad]"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].Columns[Ciudad]" />
+                    <inputColumn
+                      refId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input].Columns[Region]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="Region"
+                      externalMetadataColumnId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[Region]"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].Columns[Region]" />
+                    <inputColumn
+                      refId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input].Columns[Pais]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="Pais"
+                      externalMetadataColumnId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[Pais]"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].Columns[Pais]" />
+                    <inputColumn
+                      refId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input].Columns[CodigoPostal]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="CodigoPostal"
+                      externalMetadataColumnId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[CodigoPostal]"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].Columns[CodigoPostal]" />
+                    <inputColumn
+                      refId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input].Columns[SourceRowVersion]"
+                      cachedDataType="bytes"
+                      cachedLength="8"
+                      cachedName="SourceRowVersion"
+                      externalMetadataColumnId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[SourceRowVersion]"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].Columns[SourceRowVersion]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[CustomerID]"
+                      dataType="wstr"
+                      length="5"
+                      name="CustomerID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[NombreEmpresa]"
+                      dataType="wstr"
+                      length="40"
+                      name="NombreEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[NombreContacto]"
+                      dataType="wstr"
+                      length="30"
+                      name="NombreContacto" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[CargoContacto]"
+                      dataType="wstr"
+                      length="30"
+                      name="CargoContacto" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[Ciudad]"
+                      dataType="wstr"
+                      length="15"
+                      name="Ciudad" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[Region]"
+                      dataType="wstr"
+                      length="15"
+                      name="Region" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[Pais]"
+                      dataType="wstr"
+                      length="15"
+                      name="Pais" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[CodigoPostal]"
+                      dataType="wstr"
+                      length="10"
+                      name="CodigoPostal" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[SourceRowVersion]"
+                      dataType="bytes"
+                      length="8"
+                      name="SourceRowVersion" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Staging Cliente\Destino stg_DimCliente.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Staging Cliente\Destino stg_DimCliente.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging Cliente\Destino stg_DimCliente.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Staging Cliente\Destino stg_DimCliente.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging Cliente\Destino stg_DimCliente.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Staging Cliente\Origen Clientes Incremental"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Origen Clientes Incremental"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    c.CustomerID,
+    c.CompanyName AS NombreEmpresa,
+    c.ContactName AS NombreContacto,
+    c.ContactTitle AS CargoContacto,
+    c.City AS Ciudad,
+    c.Region,
+    c.Country AS Pais,
+    c.PostalCode AS CodigoPostal,
+    c.[rowversion] AS SourceRowVersion
+FROM dbo.Customers c
+WHERE c.[rowversion] &gt; (
+    SELECT LastRowVersion
+    FROM DW_NorthWind_Practica.dbo.ETL_Control
+    WHERE NombreProceso = 'Load_DimCliente'
+)
+AND c.[rowversion] &lt;= (
+    SELECT DatabaseRowVersion
+    FROM DW_NorthWind_Practica.dbo.ETL_Control
+    WHERE NombreProceso = 'Load_DimCliente'
+);</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Staging Cliente\Origen Clientes Incremental.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Valdivia.NorthWind_practica]"
+                  connectionManagerRefId="Package.ConnectionManagers[Valdivia.NorthWind_practica]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].Columns[CustomerID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].ExternalColumns[CustomerID]"
+                      length="5"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].Columns[CustomerID]"
+                      name="CustomerID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].Columns[NombreEmpresa]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].ExternalColumns[NombreEmpresa]"
+                      length="40"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].Columns[NombreEmpresa]"
+                      name="NombreEmpresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].Columns[NombreContacto]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].ExternalColumns[NombreContacto]"
+                      length="30"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].Columns[NombreContacto]"
+                      name="NombreContacto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].Columns[CargoContacto]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].ExternalColumns[CargoContacto]"
+                      length="30"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].Columns[CargoContacto]"
+                      name="CargoContacto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].Columns[Ciudad]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].ExternalColumns[Ciudad]"
+                      length="15"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].Columns[Ciudad]"
+                      name="Ciudad"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].Columns[Region]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].ExternalColumns[Region]"
+                      length="15"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].Columns[Region]"
+                      name="Region"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].Columns[Pais]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].ExternalColumns[Pais]"
+                      length="15"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].Columns[Pais]"
+                      name="Pais"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].Columns[CodigoPostal]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].ExternalColumns[CodigoPostal]"
+                      length="10"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].Columns[CodigoPostal]"
+                      name="CodigoPostal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].Columns[SourceRowVersion]"
+                      dataType="bytes"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].ExternalColumns[SourceRowVersion]"
+                      length="8"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].Columns[SourceRowVersion]"
+                      name="SourceRowVersion"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].ExternalColumns[CustomerID]"
+                      dataType="wstr"
+                      length="5"
+                      name="CustomerID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].ExternalColumns[NombreEmpresa]"
+                      dataType="wstr"
+                      length="40"
+                      name="NombreEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].ExternalColumns[NombreContacto]"
+                      dataType="wstr"
+                      length="30"
+                      name="NombreContacto" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].ExternalColumns[CargoContacto]"
+                      dataType="wstr"
+                      length="30"
+                      name="CargoContacto" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].ExternalColumns[Ciudad]"
+                      dataType="wstr"
+                      length="15"
+                      name="Ciudad" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].ExternalColumns[Region]"
+                      dataType="wstr"
+                      length="15"
+                      name="Region" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].ExternalColumns[Pais]"
+                      dataType="wstr"
+                      length="15"
+                      name="Pais" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].ExternalColumns[CodigoPostal]"
+                      dataType="wstr"
+                      length="10"
+                      name="CodigoPostal" />
+                    <externalMetadataColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output].ExternalColumns[SourceRowVersion]"
+                      dataType="bytes"
+                      length="8"
+                      name="SourceRowVersion" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Error Output].Columns[CustomerID]"
+                      dataType="wstr"
+                      length="5"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Error Output].Columns[CustomerID]"
+                      name="CustomerID" />
+                    <outputColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Error Output].Columns[NombreEmpresa]"
+                      dataType="wstr"
+                      length="40"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Error Output].Columns[NombreEmpresa]"
+                      name="NombreEmpresa" />
+                    <outputColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Error Output].Columns[NombreContacto]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Error Output].Columns[NombreContacto]"
+                      name="NombreContacto" />
+                    <outputColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Error Output].Columns[CargoContacto]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Error Output].Columns[CargoContacto]"
+                      name="CargoContacto" />
+                    <outputColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Error Output].Columns[Ciudad]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Error Output].Columns[Ciudad]"
+                      name="Ciudad" />
+                    <outputColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Error Output].Columns[Region]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Error Output].Columns[Region]"
+                      name="Region" />
+                    <outputColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Error Output].Columns[Pais]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Error Output].Columns[Pais]"
+                      name="Pais" />
+                    <outputColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Error Output].Columns[CodigoPostal]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Error Output].Columns[CodigoPostal]"
+                      name="CodigoPostal" />
+                    <outputColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Error Output].Columns[SourceRowVersion]"
+                      dataType="bytes"
+                      length="8"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Error Output].Columns[SourceRowVersion]"
+                      name="SourceRowVersion" />
+                    <outputColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load Staging Cliente.Paths[OLE DB Source Output]"
+              endId="Package\Load Staging Cliente\Destino stg_DimCliente.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load Staging Cliente\Origen Clientes Incremental.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Sync DimCliente"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{C33EDB6A-D363-4D34-AA6B-5DD5D4B9ABA3}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Sync DimCliente"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{F67CA3FD-E7B4-4C5C-A051-EA66D01F6511}"
+          SQLTask:SqlStatementSource="MERGE dbo.DimCliente AS destino&#xA;USING dbo.stg_DimCliente AS origen&#xA;    ON destino.CustomerID = origen.CustomerID&#xA;WHEN MATCHED THEN&#xA;    UPDATE SET&#xA;        destino.NombreEmpresa = origen.NombreEmpresa,&#xA;        destino.NombreContacto = origen.NombreContacto,&#xA;        destino.CargoContacto = origen.CargoContacto,&#xA;        destino.Ciudad = origen.Ciudad,&#xA;        destino.Region = origen.Region,&#xA;        destino.Pais = origen.Pais,&#xA;        destino.CodigoPostal = origen.CodigoPostal&#xA;WHEN NOT MATCHED BY TARGET THEN&#xA;    INSERT (&#xA;        CustomerID,&#xA;        NombreEmpresa,&#xA;        NombreContacto,&#xA;        CargoContacto,&#xA;        Ciudad,&#xA;        Region,&#xA;        Pais,&#xA;        CodigoPostal&#xA;    )&#xA;    VALUES (&#xA;        origen.CustomerID,&#xA;        origen.NombreEmpresa,&#xA;        origen.NombreContacto,&#xA;        origen.CargoContacto,&#xA;        origen.Ciudad,&#xA;        origen.Region,&#xA;        origen.Pais,&#xA;        origen.CodigoPostal&#xA;    );" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Update Config Cliente"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{FBB5ABC7-85F7-4F67-9B8F-3924B72D77CB}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Update Config Cliente"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{F67CA3FD-E7B4-4C5C-A051-EA66D01F6511}"
+          SQLTask:SqlStatementSource="UPDATE dbo.ETL_Control&#xA;SET&#xA;    LastRowVersion = DatabaseRowVersion,&#xA;    FechaUltimaCarga = GETDATE()&#xA;WHERE NombreProceso = 'Load_DimCliente';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{EE71BBC9-3F88-422C-9081-E50C9F0F346F}"
+      DTS:From="Package\Get Database RowVersion Cliente"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Clean Staging Cliente" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{25690DE1-8B56-43CC-BC82-F79CA1798368}"
+      DTS:From="Package\Clean Staging Cliente"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Load Staging Cliente" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{36E43C44-5EC4-4ED4-8260-D0D638262B10}"
+      DTS:From="Package\Load Staging Cliente"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Sync DimCliente" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{2D12190C-B88F-4882-9A3A-BE618D8B44DC}"
+      DTS:From="Package\Sync DimCliente"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Update Config Cliente" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="180,42.6666666666667"
+          Id="Package\Clean Staging Cliente"
+          TopLeft="299.374986616895,129.349993832112" />
+        <NodeLayout
+          Size="237.333333333334,42.6666666666667"
+          Id="Package\Get Database RowVersion Cliente"
+          TopLeft="273.749987762422,50.6999975824357" />
+        <NodeLayout
+          Size="176,42.6666666666667"
+          Id="Package\Load Staging Cliente"
+          TopLeft="301.874986505136,220.999989461899" />
+        <NodeLayout
+          Size="156,42.6666666666667"
+          Id="Package\Sync DimCliente"
+          TopLeft="310.624986113981,290.549986145497" />
+        <NodeLayout
+          Size="181.333333333334,42.6666666666667"
+          Id="Package\Update Config Cliente"
+          TopLeft="303.749986421317,367.249982488156" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="390.895820522992,93.3666642491024">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,35.9833295830092"
+              Start="0,0"
+              End="0,28.4833295830092">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.4833295830092" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="389.624986561016,172.016660498778">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,48.9833289631209"
+              Start="0,0"
+              End="0,41.4833289631209">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,41.4833289631209" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="389.249986309559,263.666656128566">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,26.8833300169309"
+              Start="0,0"
+              End="0,19.3833300169309">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.3833300169309" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="391.520819600982,333.216652812163">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,34.0333296759926"
+              Start="0,0"
+              End="0,26.5333296759926">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.5333296759926" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load Staging Cliente">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="210.666666666667,42.6666666666667"
+          Id="Package\Load Staging Cliente\Origen Clientes Incremental"
+          TopLeft="214.999990388751,109.199994792938" />
+        <NodeLayout
+          Size="189.333333333334,42.6666666666667"
+          Id="Package\Load Staging Cliente\Destino stg_DimCliente"
+          TopLeft="456.874979576097,110.49999473095" />
+        <EdgeLayout
+          Id="Package\Load Staging Cliente.Paths[OLE DB Source Output]"
+          TopLeft="425.666657055418,131.183328095277">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="31.2083225206786,0"
+              Start="0,0"
+              End="23.7083225206786,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="23.7083225206786,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Staging Cliente\Destino stg_DimCliente">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Staging Cliente\Origen Clientes Incremental">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
